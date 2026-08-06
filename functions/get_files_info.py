@@ -1,13 +1,13 @@
 import os
 from google.genai import types
 
+from functions.paths import resolve_in_working_dir
+
 
 def get_files_info(working_directory, directory="."):
-    path = os.path.abspath(os.path.join(working_directory, directory))
-    boundary = os.path.abspath(working_directory)
-
     # Ensure requested path is within working directory
-    if not path.startswith(boundary):
+    path, _ = resolve_in_working_dir(working_directory, directory)
+    if path is None:
         return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
 
     if not os.path.isdir(path):

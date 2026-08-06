@@ -1,4 +1,5 @@
 MAX_CHARACTERS = 10000
+MAX_ITERATIONS = 20
 
 SYSTEM_PROMPT = """
 You are a helpful AI coding agent.

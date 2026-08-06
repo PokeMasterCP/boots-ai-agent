@@ -1,11 +1,11 @@
 import os
 from google.genai import types
 
-def write_file(working_dir, file_path, content):
-    requested_file = os.path.abspath(os.path.join(working_dir, file_path))
-    boundary = os.path.abspath(working_dir)
+from functions.paths import resolve_in_working_dir
 
-    if not requested_file.startswith(boundary):
+def write_file(working_dir, file_path, content):
+    requested_file, _ = resolve_in_working_dir(working_dir, file_path)
+    if requested_file is None:
         return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
     
     try:

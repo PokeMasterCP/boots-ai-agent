@@ -2,12 +2,11 @@ import os
 from google.genai import types
 
 from config import MAX_CHARACTERS
+from functions.paths import resolve_in_working_dir
 
 def get_file_content(working_dir, file_path):
-    requested_file = os.path.abspath(os.path.join(working_dir, file_path))
-    boundary = os.path.abspath(working_dir)
-
-    if not requested_file.startswith(boundary):
+    requested_file, _ = resolve_in_working_dir(working_dir, file_path)
+    if requested_file is None:
         return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
     
     if not os.path.isfile(requested_file):
